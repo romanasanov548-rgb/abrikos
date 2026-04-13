@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Абрикос — Студия печати в Барнауле</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --apricot:    #FF7A2F;
+  --apricot-lt: #FFA066;
+  --apricot-bg: #FFF4EE;
+  --cream:      #FFFBF7;
+  --sand:       #F5EDE3;
+  --brown:      #3D2B1F;
+  --brown2:     #6B4C38;
+  --muted:      #9B7B68;
+  --white:      #FFFFFF;
+  --border:     #EDD8C8;
+  --green:      #3DAA74;
+  --r: 1.3rem;
+  --shadow: 0 6px 32px rgba(61,43,31,.09);
+  --shadow-h: 0 16px 56px rgba(61,43,31,.15);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+img { display: block; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 66px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw;
+  background: rgba(255,251,247,0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  display: flex; align-items: center; gap: 0.6rem;
+  text-decoration: none;
+}
+.brand-icon {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--apricot), #FFBA6B);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 1.15rem;
+  color: var(--brown); letter-spacing: -0.01em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--muted);
+  font-size: 0.875rem; font-weight: 600;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--apricot); }
+.nav-btn {
+  background: var(--apricot); color: #fff;
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.875rem;
+  padding: 0.5rem 1.4rem; border-radius: 2rem; text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.nav-btn:hover { background: #e05c10; transform: translateY(-1px); }
+.burger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.burger span { display: block; width: 22px; height: 2px; background: var(--brown); border-radius: 2px; }
+
+/* ─── MOBILE MENU ─── */
+.mmenu {
+  display: none; position: fixed; inset: 0; z-index: 199;
+  background: var(--cream); flex-direction: column;
+  padding: 90px 5vw 2rem; gap: 1.8rem;
+}
+.mmenu.open { display: flex; }
+.mmenu a { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--brown); text-decoration: none; }
+.mmenu a:hover { color: var(--apricot); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  padding: 100px 5vw 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-orbs {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+}
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); opacity: 0.35;
+}
+.orb1 { width: 500px; height: 500px; background: #FFB870; top: -100px; right: -100px; }
+.orb2 { width: 350px; height: 350px; background: #FF7A2F; bottom: 0; left: -100px; opacity: 0.15; }
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  background: var(--apricot-bg); border: 1px solid var(--border);
+  color: var(--apricot); padding: 0.38rem 1rem 0.38rem 0.55rem;
+  border-radius: 2rem; font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.03em; margin-bottom: 1.6rem;
+}
+.hero-pill .dot {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--apricot); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  font-weight: 900; line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--brown);
+  margin-bottom: 1.4rem;
+}
+h1 .hl {
+  color: var(--apricot);
+  position: relative; display: inline-block;
+}
+h1 .hl::after {
+  content: '';
+  position: absolute; left: 0; bottom: -2px; right: 0;
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--apricot), #FFBA6B);
+}
+
+.hero-sub {
+  font-size: 1.08rem; color: var(--muted); max-width: 470px;
+  margin-bottom: 2.2rem; line-height: 1.8; font-weight: 400;
+}
+.hero-ctas { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  background: var(--apricot); color: #fff;
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem;
+  padding: 0.85rem 1.8rem; border-radius: var(--r);
+  text-decoration: none; border: none; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255,122,47,0.35);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover { background: #e05c10; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(255,122,47,0.45); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  background: transparent; color: var(--brown);
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem;
+  padding: 0.85rem 1.6rem; border-radius: var(--r);
+  text-decoration: none;
+  border: 2px solid var(--border);
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.btn-outline:hover { border-color: var(--apricot); color: var(--apricot); transform: translateY(-2px); }
+
+.hero-trust {
+  display: flex; gap: 2rem; margin-top: 2.8rem; padding-top: 2rem;
+  border-top: 1px solid var(--border); flex-wrap: wrap;
+}
+.trust-item { display: flex; align-items: center; gap: 0.6rem; }
+.trust-icon { font-size: 1.4rem; }
+.trust-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--brown);
+  line-height: 1; letter-spacing: -0.02em;
+}
+.trust-label { font-size: 0.72rem; color: var(--muted); line-height: 1.3; }
+
+/* Hero Visual */
+.hero-right {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  grid-template-rows: 260px 200px;
+  gap: 1rem;
+}
+.hi {
+  border-radius: 1.5rem; overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+.hi:hover { transform: scale(1.02); }
+.hi img { width: 100%; height: 100%; object-fit: cover; }
+.hi.tall { grid-row: span 2; }
+.hi.accent-box {
+  background: linear-gradient(135deg, var(--apricot), #FFBA6B);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 1.5rem;
+  box-shadow: 0 8px 30px rgba(255,122,47,0.3);
+}
+.hi.accent-box .big { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: #fff; line-height: 1; }
+.hi.accent-box .sm { font-size: 0.75rem; color: rgba(255,255,255,0.8); margin-top: 0.3rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ─── SECTION BASE ─── */
+section { padding: 6rem 5vw; }
+.sec-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--apricot);
+  margin-bottom: 0.8rem;
+}
+.sec-tag::before { content: ''; display: block; width: 1.5rem; height: 2px; background: var(--apricot); border-radius: 2px; }
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 800; letter-spacing: -0.02em;
+  color: var(--brown); margin-bottom: 1rem; line-height: 1.15;
+}
+.sec-sub { font-size: 1rem; color: var(--muted); max-width: 580px; line-height: 1.8; }
+.sec-head { margin-bottom: 3.5rem; }
+
+/* ─── PAIN ─── */
+#pain { background: var(--brown); }
+#pain .sec-tag { color: #FFBA6B; }
+#pain .sec-tag::before { background: #FFBA6B; }
+#pain .sec-title { color: #fff; }
+#pain .sec-sub { color: rgba(255,255,255,0.45); }
+.pain-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+}
+.pc {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r); padding: 2rem;
+  transition: background 0.3s, transform 0.2s;
+}
+.pc:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+.pc-num {
+  display: inline-block;
+  font-family: 'Playfair Display', serif; font-size: 0.75rem; font-weight: 700;
+  color: var(--apricot-lt); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 1.2rem; opacity: 0.7;
+}
+.pc h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.08rem; font-weight: 700; color: #fff; margin-bottom: 0.7rem;
+}
+.pc p { font-size: 0.88rem; color: rgba(255,255,255,0.42); line-height: 1.7; }
+
+/* ─── SERVICES ─── */
+#services { background: var(--white); }
+.svc-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.sc {
+  background: var(--sand);
+  border: 1px solid var(--border);
+  border-radius: var(--r); padding: 2rem;
+  position: relative; overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.sc:hover { box-shadow: var(--shadow-h); transform: translateY(-5px); }
+.sc.big {
+  grid-column: span 2;
+  background: linear-gradient(135deg, var(--apricot-bg), var(--sand));
+}
+.sc-icon { font-size: 2.4rem; margin-bottom: 1.2rem; }
+.sc h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700; color: var(--brown); margin-bottom: 0.6rem;
+}
+.sc p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+.sc-badge {
+  display: inline-block; margin-top: 1.2rem;
+  background: rgba(255,122,47,0.1); color: var(--apricot);
+  font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.8rem;
+  border-radius: 2rem;
+}
+.sc-deco {
+  position: absolute; bottom: -1rem; right: -0.5rem;
+  font-size: 5rem; opacity: 0.06; transform: rotate(-15deg);
+}
+
+/* ─── WHY ─── */
+#why { background: var(--apricot-bg); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.why-photo-wrap { position: relative; }
+.why-photo {
+  border-radius: 2rem; overflow: hidden;
+  box-shadow: var(--shadow-h);
+}
+.why-photo img { width: 100%; display: block; }
+.why-float {
+  position: absolute; bottom: -1.5rem; right: -1.5rem;
+  background: var(--brown); color: #fff;
+  border-radius: 1.2rem; padding: 1.2rem 1.5rem;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 0.9rem;
+}
+.wf-icon { font-size: 1.8rem; }
+.wf-val { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: #fff; }
+.wf-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); }
+.why-rows { display: flex; flex-direction: column; gap: 1.1rem; }
+.wr {
+  display: flex; gap: 1.1rem;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1.3rem;
+  transition: box-shadow 0.25s, transform 0.2s;
+}
+.wr:hover { box-shadow: var(--shadow); transform: translateX(5px); }
+.wr-icon {
+  width: 46px; height: 46px; border-radius: 0.9rem; flex-shrink: 0;
+  background: var(--apricot-bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem;
+}
+.wr h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: var(--brown); margin-bottom: 0.3rem; }
+.wr p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+/* ─── REVIEWS ─── */
+#reviews { background: var(--white); }
+.rev-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+.rev-badge {
+  background: var(--sand); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1rem 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.rb-score { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: var(--brown); line-height: 1; }
+.rb-stars { color: var(--apricot); font-size: 1rem; margin-bottom: 0.2rem; }
+.rb-count { font-size: 0.78rem; color: var(--muted); }
+.rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+.rv {
+  background: var(--sand); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1.8rem;
+  position: relative;
+  transition: box-shadow 0.25s, transform 0.2s;
+}
+.rv:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.rv-quote {
+  font-size: 4rem; line-height: 0.7; opacity: 0.12;
+  color: var(--apricot); font-family: 'Playfair Display', serif;
+  position: absolute; top: 1.2rem; right: 1.5rem;
+}
+.rv-stars { color: var(--apricot); font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 0.9rem; }
+.rv-text { font-size: 0.9rem; color: var(--brown); line-height: 1.75; margin-bottom: 1.3rem; font-style: italic; }
+.rv-author { display: flex; align-items: center; gap: 0.8rem; }
+.rv-ava {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+}
+.rv-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.9rem; color: var(--brown); }
+.rv-meta { font-size: 0.75rem; color: var(--muted); }
+
+/* ─── ABOUT ─── */
+#about { background: var(--sand); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-img { border-radius: 2rem; overflow: hidden; box-shadow: var(--shadow-h); }
+.about-img img { width: 100%; display: block; }
+.about-list {
+  list-style: none; margin-top: 2rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.about-list li {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.92rem; color: var(--muted);
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 0.75rem; padding: 0.8rem 1rem;
+}
+.about-list li::before { content: '✓'; color: var(--green); font-weight: 900; font-size: 1rem; flex-shrink: 0; }
+.contact-block {
+  margin-top: 2rem; background: var(--brown);
+  border-radius: var(--r); overflow: hidden;
+}
+.cb-row {
+  display: flex; align-items: center; gap: 1.1rem;
+  padding: 1rem 1.5rem; text-decoration: none; color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  transition: background 0.2s;
+}
+.cb-row:last-child { border-bottom: none; }
+.cb-row:hover { background: rgba(255,255,255,0.07); }
+.cb-row:hover .cb-val { color: var(--apricot-lt); }
+.cb-ico { font-size: 1.2rem; flex-shrink: 0; width: 28px; text-align: center; }
+.cb-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.08em; }
+.cb-val { font-weight: 700; font-size: 0.95rem; transition: color 0.2s; }
+
+/* ─── WORK HOURS ─── */
+.hours-strip {
+  background: var(--green); color: #fff;
+  padding: 1rem 5vw; text-align: center;
+  font-size: 0.9rem; font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.hours-strip strong { font-weight: 800; }
+
+/* ─── FAQ ─── */
+#faq { background: var(--cream); }
+.faq-box { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; }
+.fi {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.fi:hover { box-shadow: var(--shadow); }
+.fq {
+  padding: 1.3rem 1.5rem; display: flex; justify-content: space-between;
+  align-items: center; cursor: pointer;
+  font-family: 'Playfair Display', serif; font-weight: 700;
+  font-size: 0.95rem; color: var(--brown); gap: 1rem; user-select: none;
+}
+.fq .arr {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--sand); color: var(--brown);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+  transition: transform 0.3s, background 0.2s, color 0.2s;
+}
+.fi.open .fq .arr { transform: rotate(45deg); background: var(--apricot); color: #fff; }
+.fa {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  font-size: 0.9rem; color: var(--muted); line-height: 1.75;
+  padding: 0 1.5rem;
+}
+.fi.open .fa { max-height: 250px; padding: 0 1.5rem 1.3rem; }
+
+/* ─── CTA ─── */
+#cta {
+  background: var(--brown);
+  position: relative; overflow: hidden; text-align: center;
+}
+.cta-mesh {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255,122,47,0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(255,186,107,0.12) 0%, transparent 50%);
+}
+.cta-inner { position: relative; z-index: 1; }
+.cta-fruit { font-size: 4rem; margin-bottom: 1rem; display: block; }
+.cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 900; letter-spacing: -0.025em;
+  color: #fff; margin-bottom: 1rem;
+}
+.cta-sub { color: rgba(255,255,255,0.5); font-size: 1rem; max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.8; }
+.cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-apricot {
+  background: var(--apricot); color: #fff;
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem;
+  padding: 0.9rem 2rem; border-radius: var(--r);
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(255,122,47,0.4);
+  transition: background 0.2s, transform 0.15s;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-apricot:hover { background: #e05c10; transform: translateY(-2px); }
+.btn-cream {
+  background: rgba(255,255,255,0.08); color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem;
+  padding: 0.9rem 1.8rem; border-radius: var(--r);
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-cream:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.4); transform: translateY(-2px); }
+.cta-sep { width: 48px; height: 1px; background: rgba(255,255,255,0.15); margin: 2.5rem auto; }
+.cta-contacts {
+  display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+}
+.cc { text-align: center; }
+.cc-ico { font-size: 1.4rem; margin-bottom: 0.3rem; }
+.cc-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.08em; }
+.cc-val { font-weight: 700; font-size: 0.95rem; color: #fff; text-decoration: none; display: block; margin-top: 0.2rem; }
+.cc-val:hover { color: var(--apricot-lt); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #2B1C12;
+  padding: 4rem 5vw 2rem; color: rgba(255,255,255,0.35);
+}
+.fg {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 3rem;
+}
+.fl-brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; margin-bottom: 0.8rem; }
+.fl-brand .fi2 { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--apricot), #FFBA6B); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.fl-brand span { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: #fff; }
+.f-desc { font-size: 0.83rem; line-height: 1.65; max-width: 240px; }
+.f-socials { display: flex; gap: 0.7rem; margin-top: 1.5rem; }
+.fsoc {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 0.8rem; color: rgba(255,255,255,0.35);
+  transition: background 0.2s;
+}
+.fsoc:hover { background: var(--apricot); color: #fff; border-color: var(--apricot); }
+.fc h5 { font-size: 0.77rem; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+.fc ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.fc ul a { text-decoration: none; color: rgba(255,255,255,0.3); font-size: 0.82rem; transition: color 0.2s; }
+.fc ul a:hover { color: #fff; }
+.fb {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 1.5rem; display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 0.8rem; font-size: 0.78rem;
+}
+.fb a { color: rgba(255,255,255,0.25); text-decoration: none; }
+.fb a:hover { color: rgba(255,255,255,0.6); }
+
+/* ─── MOBILE STICKY ─── */
+.mob-bar {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 199;
+  background: rgba(61,43,31,0.96); backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 0.75rem 1rem; gap: 0.75rem;
+}
+.mob-bar a {
+  flex: 1; text-align: center; padding: 0.7rem;
+  border-radius: 0.75rem; font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem; font-weight: 700; text-decoration: none;
+}
+.mob-call { background: var(--apricot); color: #fff; }
+.mob-vk { background: rgba(255,255,255,0.1); color: #fff; }
+
+/* ─── REVEAL ─── */
+.rev { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.rev.in { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  #hero { grid-template-columns: 1fr; padding-top: 90px; gap: 3rem; }
+  .hero-right { max-width: 480px; }
+  .why-grid, .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .svc-grid { grid-template-columns: 1fr 1fr; }
+  .sc.big { grid-column: span 2; }
+  .fg { grid-template-columns: 1fr 1fr; }
+  .why-float { right: 0.5rem; }
+}
+@media (max-width: 640px) {
+  .nav-links, .nav-btn { display: none; }
+  .burger { display: flex; }
+  .mob-bar { display: flex; }
+  body { padding-bottom: 68px; }
+  section { padding: 4rem 5vw; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .sc.big { grid-column: auto; }
+  .hero-right { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .hi.tall { grid-row: auto; }
+  .hero-trust { gap: 1.2rem; }
+  .fg { grid-template-columns: 1fr; gap: 1.5rem; }
+  .fb { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="topnav">
+  <a href="#" class="brand">
+    <div class="brand-icon">🍑</div>
+    <span class="brand-name">Абрикос</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#why">О нас</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#faq">Вопросы</a></li>
+    <li><a href="#cta">Контакты</a></li>
+  </ul>
+  <a href="tel:+79029983568" class="nav-btn">📞 Позвонить</a>
+  <div class="burger" onclick="mopen()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mmenu" id="mm">
+  <a href="#services" onclick="mopen()">Услуги</a>
+  <a href="#why" onclick="mopen()">О нас</a>
+  <a href="#reviews" onclick="mopen()">Отзывы</a>
+  <a href="#faq" onclick="mopen()">Вопросы</a>
+  <a href="#cta" onclick="mopen()">Контакты</a>
+  <a href="tel:+79029983568" style="color:var(--apricot)">+7 902 998-35-68</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-pill rev">
+      <div class="dot">🍑</div>
+      Студия печати · Барнаул · ТЦ Вавилон
+    </div>
+    <h1 class="rev d1">
+      Печать и сувениры,<br>
+      которые <span class="hl">запоминают</span>
+    </h1>
+    <p class="hero-sub rev d2">
+      Фото на документы, кружки с вашим фото, визитки, баннеры, подарочные сувениры — 
+      качественно, быстро и в самом центре города. Работаем каждый день с 10 до 20.
+    </p>
+    <div class="hero-ctas rev d3">
+      <a href="tel:+79029983568" class="btn-primary">📞 Позвонить сейчас</a>
+      <a href="https://wa.me/79029983568" class="btn-outline">💬 WhatsApp</a>
+    </div>
+    <div class="hero-trust rev d4">
+      <div class="trust-item">
+        <span class="trust-icon">⭐</span>
+        <div>
+          <div class="trust-val">4.8</div>
+          <div class="trust-label">рейтинг на 2ГИС</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">💬</span>
+        <div>
+          <div class="trust-val">505</div>
+          <div class="trust-label">оценок клиентов</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">📅</span>
+        <div>
+          <div class="trust-val">7/7</div>
+          <div class="trust-label">дней в неделю</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right rev d2">
+    <div class="hi tall">
+      <img src="https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?w=400&h=520&fit=crop" alt="Сувенирная продукция">
+    </div>
+    <div class="hi">
+      <img src="https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=400&h=190&fit=crop" alt="Цифровая печать">
+    </div>
+    <div class="hi accent-box">
+      <div class="big">1 день</div>
+      <div class="sm">Срок изготовления</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS STRIP -->
+<div class="hours-strip">
+  🕙 Работаем <strong>ежедневно с 10:00 до 20:00</strong> — ТЦ «Вавилон», Красноармейский проспект, 72/1, 1 этаж
+</div>
+
+<!-- PAIN -->
+<section id="pain">
+  <div class="sec-head rev">
+    <span class="sec-tag">Понимаем вас</span>
+    <h2 class="sec-title">С чем обычно приходят к нам</h2>
+    <p class="sec-sub">Узнаёте свою ситуацию? Именно для этого мы и работаем.</p>
+  </div>
+  <div class="pain-cards">
+    <div class="pc rev d1">
+      <span class="pc-num">01</span>
+      <h3>«Фото на паспорт нужны прямо сейчас»</h3>
+      <p>Забыли заранее, а завтра подавать документы. Мы делаем фото на любые документы за 10–15 минут, прямо в студии.</p>
+    </div>
+    <div class="pc rev d2">
+      <span class="pc-num">02</span>
+      <h3>«Хочу подарить что-то особенное»</h3>
+      <p>Стандартные подарки надоели. Кружка, пазл или подушка с семейным фото — это то, что сохраняют на долгие годы.</p>
+    </div>
+    <div class="pc rev d3">
+      <span class="pc-num">03</span>
+      <h3>«Нужна реклама, а типографии долго»</h3>
+      <p>Визитки к переговорам завтра, флаеры к акции в выходные. Оперативность — наш главный принцип.</p>
+    </div>
+    <div class="pc rev d4">
+      <span class="pc-num">04</span>
+      <h3>«Хочу в одном месте всё и сразу»</h3>
+      <p>Фото, печать, сувениры — и всё в удобном торговом центре по пути домой или на работу.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-head rev">
+    <span class="sec-tag">Что мы делаем</span>
+    <h2 class="sec-title">Услуги студии «Абрикос»</h2>
+    <p class="sec-sub">Всё — от срочного фото на документы до брендированной корпоративной продукции.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="sc big rev d1">
+      <div class="sc-icon">🎁</div>
+      <h3>Сувениры с вашим фото</h3>
+      <p>Кружки, пазлы, подушки, холсты, магниты, тарелки, кружки-хамелеоны — любой сувенир с вашим фото или дизайном. Готовы к подарку на любой праздник. Изготавливаем от 1 штуки.</p>
+      <span class="sc-badge">🔥 Самый популярный</span>
+      <div class="sc-deco">🎁</div>
+    </div>
+    <div class="sc rev d2">
+      <div class="sc-icon">📸</div>
+      <h3>Фото на документы</h3>
+      <p>Паспорт, загранпаспорт, водительские права, СНИЛС, студенческий. Цифровая съёмка, печать за 15 минут.</p>
+      <span class="sc-badge">15 минут</span>
+    </div>
+    <div class="sc rev d3">
+      <div class="sc-icon">🖨️</div>
+      <h3>Цифровая печать</h3>
+      <p>Визитки, листовки, буклеты, флаеры — полноцветные и чёрно-белые. Срочное исполнение. Дизайн по вашим материалам.</p>
+      <span class="sc-badge">1–2 дня</span>
+    </div>
+    <div class="sc rev d1">
+      <div class="sc-icon">🖼️</div>
+      <h3>Фотокартины на холсте</h3>
+      <p>Семейное фото, пейзаж или портрет — на натуральном холсте с натяжкой. Украшение для дома или корпоративный подарок.</p>
+      <span class="sc-badge">Интерьер</span>
+    </div>
+    <div class="sc rev d2">
+      <div class="sc-icon">👕</div>
+      <h3>Печать на одежде</h3>
+      <p>Футболки, толстовки, бейсболки с вашим принтом, лого или фото. Корпоративная форма и личный мерч.</p>
+      <span class="sc-badge">Тираж от 1 шт.</span>
+    </div>
+    <div class="sc rev d3">
+      <div class="sc-icon">📐</div>
+      <h3>Широкоформатная печать</h3>
+      <p>Баннеры, плакаты, постеры — любые размеры. Для магазинов, выставок, мероприятий и офисного оформления.</p>
+      <span class="sc-badge">Любой формат</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-grid">
+    <div class="why-photo-wrap rev">
+      <div class="why-photo">
+        <img src="https://images.unsplash.com/photo-1603380353725-f8a4d39cc41e?w=600&h=680&fit=crop" alt="Студия Абрикос">
+      </div>
+      <div class="why-float">
+        <div class="wf-icon">📍</div>
+        <div>
+          <div class="wf-val">ТЦ Вавилон</div>
+          <div class="wf-label">Красноармейский пр-кт, 72/1</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="sec-tag rev">Наши преимущества</span>
+      <h2 class="sec-title rev d1">Почему 505 клиентов поставили нам 4.8 ★</h2>
+      <p class="sec-sub rev d2">Мы в центре города, работаем без выходных и никогда не говорим «приходите завтра».</p>
+      <div class="why-rows" style="margin-top:2rem;">
+        <div class="wr rev d1">
+          <div class="wr-icon">📅</div>
+          <div>
+            <h4>Каждый день с 10:00 до 20:00</h4>
+            <p>Без выходных. Зашли в ТЦ — заодно сделали всё нужное. Удобно, как супермаркет рядом с домом.</p>
+          </div>
+        </div>
+        <div class="wr rev d2">
+          <div class="wr-icon">⚡</div>
+          <div>
+            <h4>Срочная печать — в тот же день</h4>
+            <p>Принесли файл утром — забрали к вечеру. Большинство заказов делаем за несколько часов.</p>
+          </div>
+        </div>
+        <div class="wr rev d3">
+          <div class="wr-icon">🎨</div>
+          <div>
+            <h4>Помощь с дизайном на месте</h4>
+            <p>Нет макета? Наши специалисты помогут оформить или доработать прямо при вас — бесплатно.</p>
+          </div>
+        </div>
+        <div class="wr rev d4">
+          <div class="wr-icon">🎁</div>
+          <div>
+            <h4>Сувениры от 1 штуки</h4>
+            <p>Не нужно заказывать коробками. Одна кружка, один пазл, один холст — и вы уже довольный клиент.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="rev-header rev">
+    <div>
+      <span class="sec-tag">Отзывы на 2ГИС</span>
+      <h2 class="sec-title">Нас рекомендуют</h2>
+    </div>
+    <div class="rev-badge">
+      <div class="rb-score">4.8</div>
+      <div>
+        <div class="rb-stars">★★★★★</div>
+        <div class="rb-count">505 оценок · 393 отзыва</div>
+      </div>
+    </div>
+  </div>
+  <div class="rv-grid">
+    <div class="rv rev d1">
+      <div class="rv-quote">"</div>
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">Заказывала кружку с семейным фото на день рождения мужа. Результат — выше всех ожиданий. Цвета яркие, качество отличное. И главное — сделали за 2 часа, пока я ходила по торговому центру!</p>
+      <div class="rv-author">
+        <div class="rv-ava" style="background:linear-gradient(135deg,#FF7A2F,#FFBA6B)">ОМ</div>
+        <div>
+          <div class="rv-name">Ольга М.</div>
+          <div class="rv-meta">Постоянный клиент · Барнаул</div>
+        </div>
+      </div>
+    </div>
+    <div class="rv rev d2">
+      <div class="rv-quote">"</div>
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">Делали визитки для нашей небольшой компании — 200 штук с логотипом. Всё сделали за день, цена адекватная, качество хорошее. Уже второй раз обращаемся, буду рекомендовать коллегам.</p>
+      <div class="rv-author">
+        <div class="rv-ava" style="background:linear-gradient(135deg,#3DAA74,#56D98A)">ИС</div>
+        <div>
+          <div class="rv-name">Иван С.</div>
+          <div class="rv-meta">Предприниматель · Барнаул</div>
+        </div>
+      </div>
+    </div>
+    <div class="rv rev d3">
+      <div class="rv-quote">"</div>
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">Срочно понадобилось фото на документы — зашла случайно. Сфотографировали мгновенно, фото получились отличные. Теперь хожу только сюда — и близко от дома, и всегда открыто.</p>
+      <div class="rv-author">
+        <div class="rv-ava" style="background:linear-gradient(135deg,#A78BFA,#7C3AED)">НП</div>
+        <div>
+          <div class="rv-name">Наталья П.</div>
+          <div class="rv-meta">Клиент студии · Барнаул</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <span class="sec-tag rev">О студии</span>
+      <h2 class="sec-title rev d1">«Абрикос» — это тепло, качество и скорость</h2>
+      <p class="sec-sub rev d2">Мы студия печати с душой. Расположены в самом сердце Барнаула — в ТЦ «Вавилон» на первом этаже. К нам заходят по пути — и остаются постоянными клиентами.</p>
+      <ul class="about-list rev d3">
+        <li>Качественное оборудование — цвета на печати совпадают с экраном</li>
+        <li>Приветливые специалисты — подскажут и помогут с выбором</li>
+        <li>Сувенирная продукция от 1 штуки — без переплаты за малый тираж</li>
+        <li>Оплата картой и наличными</li>
+        <li>ВКонтакте и Telegram — принимаем заказы онлайн</li>
+      </ul>
+      <div class="contact-block rev d4">
+        <a href="tel:+79029983568" class="cb-row">
+          <span class="cb-ico">📞</span>
+          <div>
+            <div class="cb-lbl">Телефон</div>
+            <div class="cb-val">+7 902 998-35-68</div>
+          </div>
+        </a>
+        <a href="tel:+73852693568" class="cb-row">
+          <span class="cb-ico">☎️</span>
+          <div>
+            <div class="cb-lbl">Городской</div>
+            <div class="cb-val">+7 3852 69-35-68</div>
+          </div>
+        </a>
+        <a href="mailto:abrikos.photo@mail.ru" class="cb-row">
+          <span class="cb-ico">📧</span>
+          <div>
+            <div class="cb-lbl">Email</div>
+            <div class="cb-val">abrikos.photo@mail.ru</div>
+          </div>
+        </a>
+        <a href="https://yandex.ru/maps/?text=Барнаул+Красноармейский+72/1" target="_blank" class="cb-row">
+          <span class="cb-ico">📍</span>
+          <div>
+            <div class="cb-lbl">Адрес</div>
+            <div class="cb-val">ТЦ Вавилон, Красноармейский пр., 72/1, 1 эт.</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="about-img rev d2">
+      <img src="https://images.unsplash.com/photo-1586704192022-8ec22a09fde1?w=580&h=640&fit=crop" alt="Студия Абрикос" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div style="text-align:center;margin-bottom:3rem;" class="rev">
+    <span class="sec-tag">Частые вопросы</span>
+    <h2 class="sec-title">Отвечаем честно</h2>
+    <p class="sec-sub" style="margin:0 auto;">Всё самое важное — здесь. Остальное — по телефону или в WhatsApp.</p>
+  </div>
+  <div class="faq-box">
+    <div class="fi rev">
+      <div class="fq" onclick="faq(this)">Можно сделать один сувенир, не заказывая партию?<span class="arr">+</span></div>
+      <div class="fa">Да, абсолютно. Кружка, пазл, холст, магнит — от одного экземпляра. Цена фиксированная, без наценки «за маленький тираж». Это и есть наша специализация.</div>
+    </div>
+    <div class="fi rev d1">
+      <div class="fq" onclick="faq(this)">Как долго делают фото на документы?<span class="arr">+</span></div>
+      <div class="fa">Обычно 10–15 минут: съёмка, ретушь, печать. Принимаем заявки без очереди в порядке живой очереди. В пиковые часы может быть чуть дольше, но ждать долго не придётся.</div>
+    </div>
+    <div class="fi rev d2">
+      <div class="fq" onclick="faq(this)">Можно ли прислать файл заранее и забрать готовое?<span class="arr">+</span></div>
+      <div class="fa">Конечно. Пришлите файл в WhatsApp или Telegram, согласуйте макет, и к вашему приходу заказ уже будет готов. Очень удобно для визиток и листовок.</div>
+    </div>
+    <div class="fi rev d3">
+      <div class="fq" onclick="faq(this)">Какое фото подойдёт для печати сувенира?<span class="arr">+</span></div>
+      <div class="fa">Чем лучше качество исходного фото — тем лучше результат. Оптимально — от 1 мегапикселя и выше. Если фото не самое чёткое, наши специалисты оценят и предупредят о результате до изготовления.</div>
+    </div>
+    <div class="fi rev d4">
+      <div class="fq" onclick="faq(this)">Вы работаете в выходные и праздники?<span class="arr">+</span></div>
+      <div class="fa">Да, ежедневно с 10:00 до 20:00. Исключения — только крупные государственные праздники (1 января и т.п.). Актуальный режим лучше уточнять по телефону или в соцсетях накануне праздников.</div>
+    </div>
+    <div class="fi rev">
+      <div class="fq" onclick="faq(this)">Как оплатить — только наличные?<span class="arr">+</span></div>
+      <div class="fa">Принимаем наличные и карты (Visa, MasterCard, Мир). Для юридических лиц возможна безналичная оплата — уточняйте по телефону.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-mesh"></div>
+  <div class="cta-inner">
+    <span class="cta-fruit">🍑</span>
+    <h2 class="cta-title rev">Заходите — мы ждём вас сегодня</h2>
+    <p class="cta-sub rev d1">Расскажите что нужно — по телефону, в WhatsApp или прямо в студии. Работаем ежедневно, без выходных, с 10 утра.</p>
+    <div class="cta-buttons rev d2">
+      <a href="tel:+79029983568" class="btn-apricot">📞 Позвонить</a>
+      <a href="https://wa.me/79029983568" class="btn-cream">💬 WhatsApp</a>
+      <a href="https://vk.com/abrikosprint" class="btn-cream">🔵 ВКонтакте</a>
+    </div>
+    <div class="cta-sep"></div>
+    <div class="cta-contacts rev d3">
+      <div class="cc">
+        <div class="cc-ico">📞</div>
+        <div class="cc-lbl">Телефон</div>
+        <a href="tel:+79029983568" class="cc-val">+7 902 998-35-68</a>
+      </div>
+      <div class="cc">
+        <div class="cc-ico">📧</div>
+        <div class="cc-lbl">Email</div>
+        <a href="mailto:abrikos.photo@mail.ru" class="cc-val">abrikos.photo@mail.ru</a>
+      </div>
+      <div class="cc">
+        <div class="cc-ico">📍</div>
+        <div class="cc-lbl">Адрес</div>
+        <span class="cc-val" style="cursor:default">ТЦ Вавилон, пр. Красноармейский, 72/1</span>
+      </div>
+      <div class="cc">
+        <div class="cc-ico">🕙</div>
+        <div class="cc-lbl">График</div>
+        <span class="cc-val" style="cursor:default">Ежедневно 10:00–20:00</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div>
+      <a href="#" class="fl-brand">
+        <div class="fi2">🍑</div>
+        <span>Абрикос</span>
+      </a>
+      <p class="f-desc">Студия печати в ТЦ «Вавилон», Барнаул. Сувениры, фото, полиграфия — ежедневно с 10 до 20.</p>
+      <div class="f-socials">
+        <a href="https://vk.com/abrikosprint" class="fsoc" title="ВКонтакте">VK</a>
+        <a href="https://wa.me/79029983568" class="fsoc" title="WhatsApp">💬</a>
+        <a href="https://t.me/abrikosprint" class="fsoc" title="Telegram">✈</a>
+      </div>
+    </div>
+    <div class="fc">
+      <h5>Услуги</h5>
+      <ul>
+        <li><a href="#services">Сувениры с фото</a></li>
+        <li><a href="#services">Фото на документы</a></li>
+        <li><a href="#services">Цифровая печать</a></li>
+        <li><a href="#services">Холсты и картины</a></li>
+        <li><a href="#services">Печать на одежде</a></li>
+        <li><a href="#services">Баннеры и плакаты</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h5>Студия</h5>
+      <ul>
+        <li><a href="#why">О нас</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+        <li><a href="https://vk.com/abrikosprint">ВКонтакте</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h5>Контакты</h5>
+      <ul>
+        <li><a href="tel:+79029983568">+7 902 998-35-68</a></li>
+        <li><a href="tel:+73852693568">+7 3852 69-35-68</a></li>
+        <li><a href="mailto:abrikos.photo@mail.ru">abrikos.photo@mail.ru</a></li>
+        <li><a href="#">пр. Красноармейский, 72/1</a></li>
+        <li><a href="#">ТЦ Вавилон, 1 этаж</a></li>
+        <li><a href="#">Ежедневно 10–20</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <span>© 2024 Студия печати «Абрикос» · Барнаул</span>
+    <span>ТЦ Вавилон · <a href="tel:+79029983568">+7 902 998-35-68</a></span>
+  </div>
+</footer>
+
+<!-- MOBILE BAR -->
+<div class="mob-bar">
+  <a href="tel:+79029983568" class="mob-call">📞 Позвонить</a>
+  <a href="https://wa.me/79029983568" class="mob-vk">💬 WhatsApp</a>
+</div>
+
+<script>
+// Scroll reveal
+const io = new IntersectionObserver(
+  es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }),
+  { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+);
+document.querySelectorAll('.rev').forEach(el => io.observe(el));
+
+// FAQ
+function faq(el) {
+  const item = el.parentElement;
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.fi').forEach(i => i.classList.remove('open'));
+  if (!open) item.classList.add('open');
+}
+
+// Mobile menu
+function mopen() { document.getElementById('mm').classList.toggle('open'); }
+
+// Nav shadow
+window.addEventListener('scroll', () => {
+  document.getElementById('topnav').style.boxShadow =
+    scrollY > 20 ? '0 4px 24px rgba(61,43,31,0.1)' : 'none';
+});
+</script>
+</body>
+</html>
